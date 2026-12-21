@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company | Chauffeur Service, Gold Coast &amp; Brisbane</title>
+  <meta name="description" content="Private chauffeurs across the Gold Coast and Brisbane. Airport transfers, hourly and full-day hire, corporate travel and city-to-city journeys at fixed fares with tax included.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#main" class="logo" aria-label="Logo placeholder">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="3" stroke-dasharray="4 3"/>
+          <path d="M20 9 L31 20 L20 31 L9 20Z"/>
+        </svg>
+        <span><b>YOUR LOGO</b><small>PLACEHOLDER</small></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#coverage">Destinations</a>
+        <a href="#business">Business</a>
+        <a href="#partners">Drive with us</a>
+        <a href="#help">Help</a>
+        <a href="#" class="nav__mobile-only">Sign in</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="#" class="header__signin">Sign in</a>
+        <a href="#book" class="btn btn--green">Book a chauffeur</a>
+      </div>
+
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Chauffeurs · Gold Coast &amp; Brisbane</p>
+          <h1 id="hero-title">Arrive <em>unhurried.</em></h1>
+          <p class="lead">Private chauffeurs for airport runs, business days and the nights that matter. Fixed fares with tax included, and a booking that takes a couple of minutes.</p>
+
+          <!-- Booking widget -->
+          <form class="booking" id="book" data-mode="oneway" novalidate aria-label="Book a chauffeur">
+            <div class="booking__step" id="booking-trip">
+              <div class="segmented" role="tablist" aria-label="Trip type">
+                <button type="button" role="tab" aria-selected="true" data-mode="oneway">One way</button>
+                <button type="button" role="tab" aria-selected="false" data-mode="hourly">By the hour</button>
+                <button type="button" role="tab" aria-selected="false" data-mode="day">Full day</button>
+              </div>
+
+              <div class="route-box has-dropoff" id="route-box">
+                <div class="route-box__stop">
+                  <span class="pin" aria-hidden="true"></span>
+                  <label for="pickup">Pickup</label>
+                  <input id="pickup" list="places" placeholder="Address, hotel or airport" autocomplete="off">
+                </div>
+                <div class="route-box__stop trip-only">
+                  <span class="pin pin--to" aria-hidden="true"></span>
+                  <label for="dropoff">Drop-off</label>
+                  <input id="dropoff" list="places" placeholder="Where are you going?" autocomplete="off">
+                </div>
+                <button type="button" class="route-box__swap trip-only" id="swap" aria-label="Swap pickup and drop-off">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4v16M8 4L4 8M8 4l4 4M16 20V4M16 20l-4-4M16 20l4-4"/></svg>
+                </button>
+              </div>
+
+              <div class="booking__grid">
+                <div class="field">
+                  <label for="date">Date</label>
+                  <input type="date" id="date">
+                </div>
+                <div class="field">
+                  <label for="time">Pickup time</label>
+                  <input type="time" id="time" value="09:00">
+                </div>
+                <div class="field hourly-only">
+                  <label for="hours">Duration</label>
+                  <select id="hours">
+                    <option value="2">2 hours</option>
+                    <option value="3" selected>3 hours</option>
+                    <option value="4">4 hours</option>
+                    <option value="5">5 hours</option>
+                    <option value="6">6 hours</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="booking__grid">
+                <div class="field">
+                  <span class="field__label" id="passengers-label">Passengers</span>
+                  <div class="stepper">
+                    <button type="button" data-counter="passengers" data-step="-1" aria-label="Fewer passengers">−</button>
+                    <output id="passengers" aria-labelledby="passengers-label" aria-live="polite">2</output>
+                    <button type="button" data-counter="passengers" data-step="1" aria-label="More passengers">+</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__label" id="bags-label">Large bags</span>
+                  <div class="stepper">
+                    <button type="button" data-counter="bags" data-step="-1" aria-label="Fewer bags">−</button>
+                    <output id="bags" aria-labelledby="bags-label" aria-live="polite">1</output>
+                    <button type="button" data-counter="bags" data-step="1" aria-label="More bags">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <p class="booking__note day-only">Full-day hire includes eight hours with your chauffeur and vehicle.</p>
+              <p class="booking__error" id="booking-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn--clay booking__submit">Choose your vehicle <span class="btn__arrow" aria-hidden="true">→</span></button>
+
+              <p class="booking__perks">
+                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Fixed fares, Tax included</span>
+                <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Change or cancel online</span>
+              </p>
+            </div>
+
+            <div class="booking__step" id="booking-vehicle" hidden aria-live="polite"></div>
+
+            <datalist id="places"></datalist>
+          </form>
+        </div>
+
+        <div class="hero__media">
+          <img src="images/hero-chauffeur.jpg" alt="Chauffeur in a dark suit walking to a black car" fetchpriority="high">
+          <span class="hero__chip">
+            <i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></i>
+            Licensed, accredited chauffeurs
+          </span>
+          <div class="hero__meet">
+            <i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 16l20-6-8-2-6-5-2 1 3 5-5 2-2-2-2 1z"/></svg></i>
+            <div>
+              <b>Meet &amp; greet at OOL and BNE</b>
+              <span>Your chauffeur waits in arrivals with a name board and takes care of the luggage.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perks -->
+    <section class="perks" aria-label="Why book with us">
+      <div class="container">
+        <ul class="perks__list">
+          <li>
+            <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>
+            <span><b>Fixed, upfront fares</b>See the full price before you pay.</span>
+          </li>
+          <li>
+            <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></i>
+            <span><b>Pay your way</b>Card, Apple Pay, Google Pay or PayPal.</span>
+          </li>
+          <li>
+            <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i>
+            <span><b>Tax invoice</b>Emailed after every trip.</span>
+          </li>
+          <li>
+            <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg></i>
+            <span><b>Plans change</b>Change or cancel from your account.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Ways to ride -->
+    <section class="section" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Three ways to ride</p>
+            <h2 id="ways-title">Book a trip, an afternoon <em>or the whole day.</em></h2>
+          </div>
+          <p class="lead">Every booking comes with the same chauffeur standard, whether you're heading to the airport or spending the day between meetings.</p>
+        </div>
+
+        <div class="ways">
+          <article class="way">
+            <span class="way__num">01</span>
+            <h3>One way</h3>
+            <p>Point to point, at a fixed fare. Ideal for airport transfers, dinners and getting to the next meeting on time.</p>
+            <ul class="tags">
+              <li>Airport transfers</li>
+              <li>City-to-city</li>
+              <li>Hotel transfers</li>
+            </ul>
+          </article>
+          <article class="way">
+            <span class="way__num">02</span>
+            <h3>By the hour</h3>
+            <p>A car and chauffeur on standby from two hours. Add stops as you go and keep your belongings in the car.</p>
+            <ul class="tags">
+              <li>Meetings</li>
+              <li>Shopping</li>
+              <li>Events</li>
+            </ul>
+          </article>
+          <article class="way">
+            <span class="way__num">03</span>
+            <h3>Full day</h3>
+            <p>Eight hours with one chauffeur and one vehicle, for roadshows, weddings and days that don't run to a timetable.</p>
+            <ul class="tags">
+              <li>Roadshows</li>
+              <li>Weddings</li>
+              <li>Private tours</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section section--white" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">Chauffeured, <em>whatever the occasion.</em></h2>
+          </div>
+          <p class="lead">From a 5 a.m. airport run to a full day of client meetings, each trip is planned around you.</p>
+        </div>
+
+        <div class="service-features">
+          <a class="image-card" href="#book">
+            <img src="images/service-airport.jpg" alt="" loading="lazy">
+            <div class="image-card__body">
+              <h3>Airport transfers</h3>
+              <p>Gold Coast and Brisbane airports, domestic and international. Add your flight number when you book and choose meet &amp; greet in arrivals.</p>
+              <span class="image-card__link">Book an airport transfer <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a class="image-card" href="#business">
+            <img src="images/service-corporate.jpg" alt="" loading="lazy">
+            <div class="image-card__body">
+              <h3>Corporate travel</h3>
+              <p>Executive transport, roadshows and client pickups, with negotiated rates and one monthly invoice for your company.</p>
+              <span class="image-card__link">Explore corporate travel <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="service-list">
+          <a href="#book"><b>Hourly chauffeur</b><span>A car and chauffeur on standby, from two hours.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Full-day hire</b><span>Eight hours with one chauffeur and one vehicle.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>City-to-city</b><span>Gold Coast to Brisbane, Byron Bay or Noosa.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Private chauffeur</b><span>Discreet, personal transport for private clients.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Luxury limousine</b><span>Our flagship vehicles, for when it matters.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Hotel &amp; resort transfers</b><span>Door to door from your accommodation.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Cruise transfers</b><span>Timed to your ship at the Brisbane cruise terminal.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Weddings</b><span>Bridal cars and guest transport, run to your schedule.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Event transportation</b><span>Conferences, galas and race days.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Family &amp; group travel</b><span>Room for everyone, the luggage and the child seats.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Sightseeing &amp; private tours</b><span>The hinterland, the coast and the wineries.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#book"><b>Long-distance</b><span>Regional and interstate journeys on request.</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet -->
+    <section class="section" id="fleet" aria-labelledby="fleet-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The fleet</p>
+            <h2 id="fleet-title">Four classes. <em>One standard.</em></h2>
+          </div>
+          <p class="lead">Late-model vehicles, detailed before every trip. Choose the class that suits your group and your luggage.</p>
+        </div>
+
+        <div class="fleet-table" role="region" aria-label="Vehicle class comparison" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col"><img src="images/fleet-business-class.jpg" alt="Black Mercedes-Benz sedan" loading="lazy"><b>Business Class</b></th>
+                <th scope="col"><img src="images/fleet-first-class.jpg" alt="Front grille of a black Mercedes-Benz S-Class" loading="lazy"><b>First Class</b></th>
+                <th scope="col"><img src="images/fleet-luxury-suv.jpg" alt="Black Range Rover" loading="lazy"><b>Luxury SUV</b></th>
+                <th scope="col"><img src="images/fleet-people-mover.jpg" alt="Chauffeur opening the door of a black people mover" loading="lazy"><b>People Mover</b></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Passengers</th>
+                <td><strong>Up to 3</strong></td>
+                <td><strong>Up to 3</strong></td>
+                <td><strong>Up to 5</strong></td>
+                <td><strong>Up to 7</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Luggage</th>
+                <td>2 large bags</td>
+                <td>2 large bags</td>
+                <td>4 large bags</td>
+                <td>7 large bags</td>
+              </tr>
+              <tr>
+                <th scope="row">Vehicles</th>
+                <td>Mercedes-Benz E-Class, BMW 5 Series or similar</td>
+                <td>Mercedes-Benz S-Class, BMW 7 Series or similar</td>
+                <td>Range Rover, Mercedes-Benz GLS or similar</td>
+                <td>Mercedes-Benz V-Class, Toyota Granvia or similar</td>
+              </tr>
+              <tr>
+                <th scope="row">Best for</th>
+                <td>Airport runs and business travel</td>
+                <td>VIP guests, weddings and special occasions</td>
+                <td>Families, golf trips and extra luggage</td>
+                <td>Groups, events and roadshows</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fleet-note">
+          <span>Child seats, boosters and baby capsules can be added to any booking.</span>
+          <a href="#help">Fleet standards</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coverage -->
+    <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+      <img class="coverage__bg" src="images/coverage-coastline.jpg" alt="" loading="lazy">
+      <div class="container">
+        <p class="eyebrow">Where we drive</p>
+        <h2 id="coverage-title">From the Gold Coast to Brisbane, <em>and up and down the coast.</em></h2>
+        <p class="lead">Local chauffeurs who know every suburb, terminal and hotel entrance, with regional and interstate journeys on request.</p>
+
+        <div class="areas">
+          <div class="area">
+            <h3>Gold Coast</h3>
+            <ul>
+              <li><a href="#book" data-place="Surfers Paradise">Surfers Paradise</a></li>
+              <li><a href="#book" data-place="Broadbeach">Broadbeach</a></li>
+              <li><a href="#book" data-place="Main Beach">Main Beach</a></li>
+              <li><a href="#book" data-place="Southport">Southport</a></li>
+              <li><a href="#book" data-place="Burleigh Heads">Burleigh Heads</a></li>
+              <li><a href="#book" data-place="Robina">Robina</a></li>
+              <li><a href="#book" data-place="Coolangatta">Coolangatta</a></li>
+            </ul>
+          </div>
+          <div class="area">
+            <h3>Brisbane</h3>
+            <ul>
+              <li><a href="#book" data-place="Brisbane CBD">Brisbane CBD</a></li>
+              <li><a href="#book" data-place="South Bank">South Bank</a></li>
+              <li><a href="#book" data-place="Fortitude Valley">Fortitude Valley</a></li>
+              <li><a href="#book" data-place="Brisbane International Cruise Terminal">Brisbane International Cruise Terminal</a></li>
+            </ul>
+          </div>
+          <div class="area">
+            <h3>Airports</h3>
+            <ul>
+              <li><a href="#book" data-place="Gold Coast Airport (OOL)">Gold Coast Airport (OOL)</a></li>
+              <li><a href="#book" data-place="Brisbane Airport (BNE), Domestic">Brisbane Airport (BNE), Domestic</a></li>
+              <li><a href="#book" data-place="Brisbane Airport (BNE), International">Brisbane Airport (BNE), International</a></li>
+            </ul>
+          </div>
+          <div class="area">
+            <h3>Regional &amp; interstate</h3>
+            <ul>
+              <li><a href="#book" data-place="Byron Bay">Byron Bay</a></li>
+              <li><a href="#book" data-place="Tweed Heads">Tweed Heads</a></li>
+              <li><a href="#book" data-place="Sunshine Coast">Sunshine Coast</a></li>
+              <li><a href="#book" data-place="Noosa">Noosa</a></li>
+              <li><a href="#book" data-place="Toowoomba">Toowoomba</a></li>
+              <li>Sydney and Melbourne on request</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinations & routes -->
+    <section class="section" aria-labelledby="destinations-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Destinations &amp; routes</p>
+            <h2 id="destinations-title">The journeys <em>we make every day.</em></h2>
+          </div>
+          <p class="lead">Select a route to start your booking with the pickup and drop-off already filled in.</p>
+        </div>
+
+        <div class="destinations">
+          <div class="dest-cards">
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-gold-coast.jpg" alt="Surfers Paradise skyline and beach at sunset" loading="lazy">
+              <span><b>Gold Coast</b><small>Coolangatta to Main Beach</small></span>
+            </a>
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-brisbane.jpg" alt="Story Bridge and the Brisbane city skyline with jacaranda trees in bloom" loading="lazy">
+              <span><b>Brisbane</b><small>CBD, river and suburbs</small></span>
+            </a>
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-byron-bay.jpg" alt="Cape Byron lighthouse under a clear blue sky" loading="lazy">
+              <span><b>Byron Bay</b><small>About 1 hour 15 from the Gold Coast</small></span>
+            </a>
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-surfers-paradise.jpg" alt="Aerial view of Surfers Paradise towers and beach" loading="lazy">
+              <span><b>Surfers Paradise</b><small>Hotels, dining and the beach</small></span>
+            </a>
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-brisbane-cbd.jpg" alt="Brisbane CBD skyline across the river" loading="lazy">
+              <span><b>Brisbane CBD</b><small>Offices, hotels and the river</small></span>
+            </a>
+            <a class="dest-card" href="#coverage">
+              <img src="images/destination-fortitude-valley.jpg" alt="Story Bridge lit up at dusk with the city behind" loading="lazy">
+              <span><b>Fortitude Valley</b><small>Restaurants, bars and venues</small></span>
+            </a>
+          </div>
+
+          <div class="routes">
+            <h3>Popular routes</h3>
+            <p>Approximate distance and travel time in normal traffic.</p>
+
+            <div class="route-list" id="route-list">
+              <button type="button" class="route" data-from="Surfers Paradise" data-to="Brisbane CBD">
+                <b>Gold Coast <i>→</i> Brisbane</b><span class="route__meta">about 80 km · 1 hr 5 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Brisbane CBD" data-to="Surfers Paradise">
+                <b>Brisbane <i>→</i> Gold Coast</b><span class="route__meta">about 80 km · 1 hr 5 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Brisbane Airport (BNE), Domestic" data-to="Surfers Paradise">
+                <b>Brisbane Airport <i>→</i> Surfers Paradise</b><span class="route__meta">about 90 km · 1 hr 10 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Surfers Paradise" data-to="Brisbane Airport (BNE), International">
+                <b>Gold Coast <i>→</i> Brisbane Airport</b><span class="route__meta">about 90 km · 1 hr 10 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Surfers Paradise" data-to="Byron Bay">
+                <b>Gold Coast <i>→</i> Byron Bay</b><span class="route__meta">about 100 km · 1 hr 15 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Surfers Paradise" data-to="Sunshine Coast">
+                <b>Gold Coast <i>→</i> Sunshine Coast</b><span class="route__meta">about 180 km · 2 hr</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Surfers Paradise" data-to="Noosa">
+                <b>Gold Coast <i>→</i> Noosa</b><span class="route__meta">about 215 km · 2 hr 30 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+              <button type="button" class="route" data-from="Brisbane CBD" data-to="Noosa">
+                <b>Brisbane <i>→</i> Noosa</b><span class="route__meta">about 140 km · 1 hr 45 min</span><span class="route__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business -->
+    <section class="section business" id="business" aria-labelledby="business-title">
+      <div class="container business__grid">
+        <div>
+          <p class="eyebrow">For business</p>
+          <h2 id="business-title">Corporate travel, <em>with the paperwork handled.</em></h2>
+          <p class="lead">One account for your whole organisation. Your negotiated rates apply automatically, and every trip lands on one monthly invoice.</p>
+
+          <ul class="business__features">
+            <li>
+              <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></i>
+              <b>Negotiated rates</b>Applied to every booking your team makes.
+            </li>
+            <li>
+              <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .7 3.5 2.4 3.5 5.2"/></svg></i>
+              <b>Team bookers</b>Invite colleagues and assistants to book for staff and guests.
+            </li>
+            <li>
+              <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></i>
+              <b>Cost centres</b>Add a reference to each trip so it's billed to the right budget.
+            </li>
+            <li>
+              <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>
+              <b>Invoices &amp; reports</b>Pay by card or monthly invoice, and export booking reports.
+            </li>
+          </ul>
+
+          <div class="btn-row">
+            <a href="#" class="btn btn--clay">Apply for a business account <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="#" class="btn btn--outline-light">Business sign in</a>
+          </div>
+        </div>
+
+        <div class="dashboard" aria-hidden="true">
+          <div class="dashboard__top">
+            <div><b>Team bookings</b><span>Business account</span></div>
+            <div class="dashboard__tabs"><span class="is-active">Upcoming</span><span>History</span><span>Invoices</span></div>
+          </div>
+          <div class="dashboard__card">
+            <div class="dashboard__row">
+              <div class="dashboard__when"><b>Mon 11 Jan</b>06:40</div>
+              <div class="dashboard__trip"><b>Brisbane CBD → BNE International</b>Booked for A. Nguyen · CC-2041</div>
+              <span class="status status--ok">Confirmed</span>
+            </div>
+            <div class="dashboard__row">
+              <div class="dashboard__when"><b>Mon 11 Jan</b>18:15</div>
+              <div class="dashboard__trip"><b>Gold Coast Airport → Broadbeach</b>Booked for R. Fraser · CC-3307</div>
+              <span class="status status--ok">Confirmed</span>
+            </div>
+            <div class="dashboard__row">
+              <div class="dashboard__when"><b>Tue 12 Jan</b>08:00</div>
+              <div class="dashboard__trip"><b>By the hour · 4 hours · Brisbane CBD</b>Client roadshow · CC-2041</div>
+              <span class="status status--assigned">Chauffeur assigned</span>
+            </div>
+            <div class="dashboard__row">
+              <div class="dashboard__when"><b>Thu 14 Jan</b>15:30</div>
+              <div class="dashboard__trip"><b>Surfers Paradise → Brisbane CBD</b>Booked for M. Collins · CC-1180</div>
+              <span class="status status--ok">Confirmed</span>
+            </div>
+          </div>
+          <div class="dashboard__stats">
+            <div><span>Bookers</span><b>12 team members</b></div>
+            <div><span>Billing</span><b>Monthly invoice</b></div>
+            <div><span>Reports</span><b>Export to CSV</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our standard -->
+    <section class="section standard" aria-labelledby="standard-title">
+      <div class="container standard__grid">
+        <figure class="standard__figure">
+          <img src="images/interior-rear-seats.jpg" alt="Black leather rear seats of a chauffeur car" loading="lazy">
+          <figcaption><b>Quiet, clean and comfortable.</b> Every vehicle is detailed before each trip, with bottled water and phone charging on board.</figcaption>
+        </figure>
+
+        <div>
+          <p class="eyebrow">Our standard</p>
+          <h2 id="standard-title">The small things, <em>done properly.</em></h2>
+
+          <div class="points">
+            <div class="point">
+              <h3>Professional chauffeurs</h3>
+              <p>Licensed, accredited and background-checked, with local knowledge of the coast and the city.</p>
+            </div>
+            <div class="point">
+              <h3>Flight-aware pickups</h3>
+              <p>Add your flight number when you book, and your chauffeur plans the pickup around your arrival.</p>
+            </div>
+            <div class="point">
+              <h3>The fare you confirm</h3>
+              <p>Fixed fares with Tax included. Extras such as child seats are shown before you pay.</p>
+            </div>
+            <div class="point">
+              <h3>Self-service changes</h3>
+              <p>Manage, change or cancel bookings from your account, within the policy window.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="section partners" id="partners" aria-labelledby="partners-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Drive with us</p>
+            <h2 id="partners-title">Steady, premium work <em>for professional drivers.</em></h2>
+          </div>
+          <p class="lead">Apply online, upload your documents and start receiving job offers on your phone once you're approved.</p>
+        </div>
+
+        <div class="partner-paths">
+          <article class="path">
+            <span class="path__kicker">Independent chauffeurs</span>
+            <h3>Drive your own vehicle</h3>
+            <p>Own a premium vehicle? Set your availability, accept the jobs that suit you and track your earnings.</p>
+            <ul class="checklist">
+              <li>Job offers with passenger and flight details</li>
+              <li>Availability and earnings in one place</li>
+              <li>Reminders before your documents expire</li>
+            </ul>
+            <a href="#" class="btn btn--green">Apply as a chauffeur <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+          <article class="path">
+            <span class="path__kicker">Fleet operators</span>
+            <h3>Grow your fleet's work</h3>
+            <p>Add your vehicles and drivers, receive jobs across South East Queensland and manage everything from one portal.</p>
+            <ul class="checklist">
+              <li>Manage vehicles, drivers and documents</li>
+              <li>Assign jobs to the right driver</li>
+              <li>Track earnings across your fleet</li>
+            </ul>
+            <a href="#" class="btn btn--outline-dark">Register your fleet <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <ol class="join-steps">
+          <li><span class="join-steps__num">1</span><div><b>Apply online</b><p>Tell us about yourself and your vehicle.</p></div></li>
+          <li><span class="join-steps__num">2</span><div><b>Upload documents</b><p>Licence, insurance and vehicle details, checked by our team.</p></div></li>
+          <li><span class="join-steps__num">3</span><div><b>Start driving</b><p>Accept jobs on your phone once you're approved.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="help" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div>
+          <p class="eyebrow">Help</p>
+          <h2 id="faq-title">Good <em>to know.</em></h2>
+          <div class="help-links">
+            <a href="#">Contact customer support <span aria-hidden="true">→</span></a>
+            <a href="#">Changes &amp; cancellations <span aria-hidden="true">→</span></a>
+            <a href="#">Luggage &amp; child seats <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details open>
+            <summary>What is included in the fare?</summary>
+            <p>Your vehicle, a professional chauffeur and Tax. You see the full fare before you pay, and any extras, such as child seats or meet &amp; greet, are listed separately.</p>
+          </details>
+          <details>
+            <summary>What happens if my flight is delayed?</summary>
+            <p>Add your flight number when you book. Your chauffeur plans the pickup around your arrival, and our team can adjust the time if your plans change.</p>
+          </details>
+          <details>
+            <summary>Can I change or cancel my booking?</summary>
+            <p>Yes. You can change or cancel from your account within the policy window shown when you book.</p>
+          </details>
+          <details>
+            <summary>Do you provide child seats?</summary>
+            <p>Yes. Add baby capsules, child seats or boosters when you book, and they will be fitted before pickup.</p>
+          </details>
+          <details>
+            <summary>How can I pay?</summary>
+            <p>By card, Apple Pay, Google Pay or PayPal. A GST tax invoice is emailed after your trip, and business accounts can also pay on one monthly invoice.</p>
+          </details>
+          <details>
+            <summary>Which areas do you cover?</summary>
+            <p>The Gold Coast, Brisbane and South East Queensland, plus Byron Bay and the Northern Rivers. Longer regional and interstate journeys are available on request.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to action -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__box">
+          <div>
+            <h2 id="cta-title">Your next trip, <em>sorted.</em></h2>
+            <p>Book online in a couple of minutes, or open a business account for your team.</p>
+          </div>
+          <div class="btn-row">
+            <a href="#book" class="btn btn--white">Book a chauffeur <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="#business" class="btn btn--outline-light">For business</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#main" class="logo" aria-label="Logo placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="3" stroke-dasharray="4 3"/>
+              <path d="M20 9 L31 20 L20 31 L9 20Z"/>
+            </svg>
+            <span><b>YOUR LOGO</b><small>PLACEHOLDER</small></span>
+          </a>
+          <p>Private chauffeur service across the Gold Coast, Brisbane and South East Queensland.</p>
+          <div class="payments" aria-label="Accepted payments">
+            <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span><span>PayPal</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Airport transfers</a></li>
+            <li><a href="#">Hourly chauffeur</a></li>
+            <li><a href="#">Full-day hire</a></li>
+            <li><a href="#">City-to-city</a></li>
+            <li><a href="#">Corporate travel</a></li>
+            <li><a href="#">Weddings</a></li>
+            <li><a href="#">All services</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Business</h4>
+          <ul>
+            <li><a href="#">Corporate accounts</a></li>
+            <li><a href="#">Travel management</a></li>
+            <li><a href="#">Travel agencies</a></li>
+            <li><a href="#">Hotel &amp; resort partners</a></li>
+            <li><a href="#">Events &amp; conferences</a></li>
+            <li><a href="#">Business sign in</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Partners</h4>
+          <ul>
+            <li><a href="#">Become a chauffeur</a></li>
+            <li><a href="#">Fleet operators</a></li>
+            <li><a href="#">Vehicle requirements</a></li>
+            <li><a href="#">Driver requirements</a></li>
+            <li><a href="#">Partner sign in</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#">Gold Coast</a></li>
+            <li><a href="#">Brisbane</a></li>
+            <li><a href="#">Gold Coast Airport</a></li>
+            <li><a href="#">Brisbane Airport</a></li>
+            <li><a href="#">Byron Bay</a></li>
+            <li><a href="#">Popular routes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Our standards</a></li>
+            <li><a href="#">Safety</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Travel guides</a></li>
+            <li><a href="#">Contact us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <span>© 2026 Company. All rights reserved.</span>
+        <nav aria-label="Legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+          <a href="#">Cancellation &amp; refunds</a>
+          <a href="#">Tax &amp; invoices</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Complaints &amp; feedback</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
