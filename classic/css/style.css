@@ -702,6 +702,16 @@ select:focus-visible {
   cursor: not-allowed;
 }
 
+.preview-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  background: var(--sand);
+  font-size: 14px;
+  color: var(--ink);
+}
+
 /* Trust strip
    ========================================================================== */
 
@@ -1385,14 +1395,16 @@ select:focus-visible {
   }
 }
 
+@media (max-width: 420px) {
+  .nav-actions .btn {
+    display: none;
+  }
+}
+
 @media (max-width: 360px) {
   .booking__fields,
   .booking[data-mode] .booking__fields {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .nav-actions .btn {
-    display: none;
   }
 }
 

@@ -119,7 +119,8 @@
       <div class="quote__footer">
         <span>Your fixed fare, including GST, is shown before you pay.</span>
         <button type="button" class="btn btn--dark" disabled>Continue</button>
-      </div>`;
+      </div>
+      <p class="preview-note" role="status" hidden>This is a design preview. The live website continues to extras, details and secure payment.</p>`;
 
     const continueButton = $('.quote__footer .btn', quote);
 
@@ -128,6 +129,10 @@
         $$('.quote-option', quote).forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
         continueButton.disabled = false;
       });
+    });
+
+    continueButton.addEventListener('click', () => {
+      $('.preview-note', quote).hidden = false;
     });
   });
 })();

@@ -166,9 +166,10 @@
       <p class="quote__summary">${describeTrip(mode, from, to, hours)} · ${describeWhen()} · ${passengers} passenger${passengers > 1 ? 's' : ''}</p>
       <div class="quote__options">${options}</div>
       <div class="quote__actions">
-        <p class="note">Fixed fares include Tax, tolls on the quoted route and waiting time. Add flight details and extras on the next step.</p>
+        <p class="note">Fixed fares include GST, tolls on the quoted route and waiting time. Add flight details and extras on the next step.</p>
         <button type="button" class="btn" id="quote-continue" disabled>Continue <span class="arrow" aria-hidden="true">→</span></button>
-      </div>`;
+      </div>
+      <p class="preview-note" role="status" hidden>This is a design preview. The live website continues to extras, details and secure payment.</p>`;
 
     const choices = $$('.quote-option', quote);
 
@@ -177,6 +178,10 @@
         choices.forEach((item) => item.setAttribute('aria-pressed', String(item === choice)));
         $('#quote-continue').disabled = false;
       });
+    });
+
+    $('#quote-continue').addEventListener('click', () => {
+      $('.preview-note', quote).hidden = false;
     });
   });
 

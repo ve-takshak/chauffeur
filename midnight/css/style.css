@@ -325,6 +325,7 @@ button:hover .arrow {
 }
 
 .menu > a:not(.btn) {
+  white-space: nowrap;
   color: var(--ink-soft);
   transition: color .2s;
 }
@@ -670,6 +671,16 @@ button:hover .arrow {
 .quote__actions .note {
   max-width: 560px;
   margin: 0;
+}
+
+.preview-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(92, 200, 186, .35);
+  border-radius: 12px;
+  background: rgba(92, 200, 186, .1);
+  font-size: 14px;
+  color: var(--ink);
 }
 
 /* Airports strip
@@ -1575,7 +1586,7 @@ button:hover .arrow {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .burger {
     display: inline-flex;
   }

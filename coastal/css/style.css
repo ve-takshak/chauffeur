@@ -914,6 +914,15 @@ h2 em {
   color: var(--muted);
 }
 
+.preview-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sage);
+  font-size: 14px;
+  color: var(--green);
+}
+
 /* Perks strip
    ========================================================================== */
 
@@ -1194,6 +1203,20 @@ h2 em {
 .fleet-table td strong {
   font-size: 17px;
   color: var(--ink);
+}
+
+.fleet-hint {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clay);
+}
+
+@media (max-width: 960px) {
+  .fleet-hint {
+    display: block;
+  }
 }
 
 .fleet-note {

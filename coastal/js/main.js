@@ -252,9 +252,10 @@
         ${fleet.map(vehicleOption).join('')}
       </div>
       <div class="picker__foot">
-        <p>Your fixed fare, including Tax, is shown on the next step with any extras.</p>
+        <p>Your fixed fare, including GST, is shown on the next step with any extras.</p>
         <button type="button" class="btn btn--clay" id="continue" disabled>Continue <span class="btn__arrow" aria-hidden="true">→</span></button>
-      </div>`;
+      </div>
+      <p class="preview-note" role="status" hidden>This is a design preview. The live website continues to extras, details and secure payment.</p>`;
 
     tripStep.hidden = true;
     vehicleStep.hidden = false;
@@ -267,6 +268,10 @@
         options.forEach((item) => item.setAttribute('aria-checked', String(item === option)));
         $('#continue').disabled = false;
       });
+    });
+
+    $('#continue').addEventListener('click', () => {
+      $('.preview-note', vehicleStep).hidden = false;
     });
 
     $('#edit-trip').addEventListener('click', () => {
